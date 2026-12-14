@@ -84,7 +84,7 @@ export default function BookDetail() {
         <span className="eyebrow">SOBRE ESTA OBRA</span>
         <h2>Descripción del libro</h2>
         <p>{book.description}</p>
-      </div>
+      </div> 
     </section>
   )
 }
