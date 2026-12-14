@@ -1,5 +1,13 @@
 import BookCard from './BookCard'
 export default function BookGrid({ books }) {
-  if (!books.length) return <p className="empty-state">No encontramos libros con ese título.</p>
-  return <div className="book-grid">{books.map(book => <BookCard key={book.id} book={book}/>)}</div>
+  const availableBooks = books.filter(book => book.available === true && book.stock > 0)
+  
+  if (!availableBooks.length) 
+  {
+    return <p className="empty-state">No encontramos libros disponibles con esos filtros.</p>
+  }
+  else
+  {
+    return <div className="book-grid">{availableBooks.map(book => <BookCard key={book.id} book={book}/>)}</div>
+  }
 }
