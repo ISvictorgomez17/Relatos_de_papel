@@ -1,5 +1,5 @@
 import BookCard from './BookCard'
-export default function BookGrid({ books }) {
+export default function BookGrid({ books, showNewBadge = false }) {
   const availableBooks = books.filter(book => book.available === true && book.stock > 0)
   
   if (!availableBooks.length) 
@@ -8,6 +8,6 @@ export default function BookGrid({ books }) {
   }
   else
   {
-    return <div className="book-grid">{availableBooks.map(book => <BookCard key={book.id} book={book}/>)}</div>
+    return <div className="book-grid">{availableBooks.map(book => <BookCard key={book.id} book={book} isNew={showNewBadge}/>)}</div>
   }
 }

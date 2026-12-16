@@ -4,6 +4,7 @@ import ProtectedRoute from './components/common/ProtectedRoute'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Catalog from './pages/Catalog'
+import News from './pages/News'
 import BookDetail from './pages/BookDetail'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/catalogo" element={<Catalog />} />
+        <Route path="/novedades" element={<News />} />
         <Route path="/libros/:id" element={<BookDetail />} />
         <Route path="/carrito" element={<Cart />} />
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
