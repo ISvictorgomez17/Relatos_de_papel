@@ -13,6 +13,7 @@ function validateEmail(email) {
 export default function Login() {
   const [loginValues, setLoginValues] = useState({ email: '', password: '' })
   const [registerValues, setRegisterValues] = useState({ name: '', email: '', password: '', confirmation: '' })
+  const [showRegistration, setShowRegistration] = useState(false)
   const [loginErrors, setLoginErrors] = useState({})
   const [registerErrors, setRegisterErrors] = useState({})
   const [recoveryMessage, setRecoveryMessage] = useState('')
@@ -76,13 +77,7 @@ export default function Login() {
 
   return (
     <section className="auth-page">
-      <header className="auth-page-heading">
-        <span className="eyebrow">TU PRÓXIMA HISTORIA COMIENZA AQUÍ</span>
-        <h1>Bienvenido a Relatos de Papel</h1>
-        <p>Inicia sesión o crea una cuenta para continuar.</p>
-      </header>
-
-      <div className="auth-panels">
+      <div className={`auth-panels ${showRegistration ? '' : 'auth-panels-single'}`}>
         <section className="auth-card auth-panel" aria-labelledby="login-heading">
           <span className="eyebrow">QUÉ BUENO TENERTE AQUÍ</span>
           <h2 id="login-heading">Iniciar sesión</h2>
@@ -103,9 +98,10 @@ export default function Login() {
             <button className="button" type="submit">Iniciar sesión</button>
           </form>
           <small className="helper-text">Acceso demostrativo: se acepta cualquier correo válido y contraseña no vacía. No se verifica una cuenta en un servidor.</small>
+          {!showRegistration && <button type="button" className="auth-switch-link" onClick={() => setShowRegistration(true)}>¿No tienes cuenta? <span>Regístrate</span></button>}
         </section>
 
-        <section className="auth-card auth-panel" aria-labelledby="register-heading">
+        {showRegistration && <section className="auth-card auth-panel" aria-labelledby="register-heading">
           <span className="eyebrow">UN ESPACIO PARA TI</span>
           <h2 id="register-heading">Crear cuenta</h2>
           <p>Regístrate para disfrutar de nuestros libros.</p>
@@ -134,7 +130,8 @@ export default function Login() {
             <button className="button" type="submit">Crear cuenta</button>
           </form>
           <small className="helper-text">Demostración local: los datos de acceso no se validan ni se guardan como credenciales.</small>
-        </section>
+          <button type="button" className="auth-switch-link" onClick={() => setShowRegistration(false)}>¿Ya tienes cuenta? <span>Inicia sesión</span></button>
+        </section>}
       </div>
     </section>
   )
