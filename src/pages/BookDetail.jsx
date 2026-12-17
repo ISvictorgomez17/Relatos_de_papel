@@ -4,7 +4,6 @@ import { ArrowLeft, Check } from 'lucide-react'
 // import { books } from '../data/books' // Movida a App.jsx porque se necesita en varios componentes
 import BookCover from '../components/common/BookCover'
 import { useCart } from '../context/CartContext'
-import QuantityControl from '../components/common/QuantityControl'
 export default function BookDetail( { books } ) {
   const { id } = useParams()
   const book = books.find(item => item.id === Number(id))
