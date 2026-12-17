@@ -23,6 +23,7 @@ export function AuthProvider({ children }) {
     return true
   }
   const logout = () => setUser(null)
-  return <AuthContext.Provider value={{ user, login, register, logout }}>{children}</AuthContext.Provider>
+  const updateProfile = profile => setUser(current => current ? { ...current, ...profile } : current)
+  return <AuthContext.Provider value={{ user, login, register, logout, updateProfile }}>{children}</AuthContext.Provider>
 }
 export const useAuth = () => useContext(AuthContext)
