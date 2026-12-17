@@ -1,5 +1,5 @@
-import { initialOrders } from '../data/orders'
 import { useAuth } from '../context/AuthContext'
+import { useOrders } from '../context/OrdersContext'
 import { useState } from 'react'
 
 const profileFields = [
@@ -17,6 +17,11 @@ const profileFields = [
 
 export default function Profile() {
   const { user, updateProfile } = useAuth()
+  const { orders } = useOrders()
+  const userOrders = orders
+    .filter(order => order.customerEmail === user?.email?.trim().toLowerCase())
+    .sort((first, second) => new Date(second.date) - new Date(first.date))
+    .slice(0, 5)
   const [values, setValues] = useState(() => Object.fromEntries(profileFields.map(field => [field.name, user?.[field.name] || ''])))
   const [saved, setSaved] = useState(false)
 
@@ -46,6 +51,6 @@ export default function Profile() {
       </form>
     </section>
     <div className="section-heading"><h2>Mis últimos pedidos</h2><span className="result-count">Últimos cinco</span></div>
-    <div className="orders-list">{initialOrders.slice(0,5).map(order=><article className="order-card" key={order.id}><div><span className="eyebrow">PEDIDO {order.id}</span><h3>{order.items.join(' · ')}</h3><p>Fecha: {order.date}</p></div><div className="order-meta"><span className={`status ${order.status==='Entregado'?'status-done':''}`}>{order.status}</span><strong>${order.total.toLocaleString('es-CO')}</strong></div></article>)}</div>
+    <div className="orders-list">{userOrders.length ? userOrders.map(order=><article className="order-card" key={order.id}><div><span className="eyebrow">PEDIDO {order.id}</span><h3>{order.items.map(item => `${item.title} (${item.format}) × ${item.quantity}`).join(' · ')}</h3><p>Fecha: {new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium' }).format(new Date(order.date))}</p></div><div className="order-meta"><span className={`status ${order.status==='Entregado'?'status-done':''}`}>{order.status}</span><strong>${order.total.toLocaleString('es-CO')}</strong></div></article>) : <p className="empty-state">Aún no tienes pedidos realizados.</p>}</div>
   </section>
 }

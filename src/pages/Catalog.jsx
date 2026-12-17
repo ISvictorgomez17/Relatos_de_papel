@@ -41,7 +41,7 @@ export default function Catalog({ books }) {
       </label>
       <span className="result-count">{filtered.length} libros encontrados</span>
     </div>
-    <BookGrid books={visibleBooks} />
+    <BookGrid books={visibleBooks} showDetail />
     {pageCount > 1 && <nav className="pagination" aria-label="Paginación del catálogo">
       <button type="button" onClick={() => setPage(page - 1)} disabled={page === 1} aria-label="Página anterior">Anterior</button>
       <span aria-live="polite">Página {page} de {pageCount}</span>
