@@ -10,16 +10,17 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Profile from './pages/Profile'
 import NotFound from './pages/NotFound'
+import { books } from './data/books' // Importación de libros desde la carpeta data
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<Landing books={books} />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/catalogo" element={<Catalog />} />
-        <Route path="/novedades" element={<News />} />
-        <Route path="/libros/:id" element={<BookDetail />} />
+        <Route path="/catalogo" element={<Catalog books={books} />} />
+        <Route path="/novedades" element={<News books={books} />} />
+        <Route path="/libros/:id" element={<BookDetail books={books} />} />
         <Route path="/carrito" element={<Cart />} />
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
         <Route path="/perfil" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
