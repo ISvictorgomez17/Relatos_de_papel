@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
-import { books } from '../data/books'
+// import { books } from '../data/books' // Movida a App.jsx porque se necesita en varios componentes
 import SearchBar from '../components/books/SearchBar'
 import BookGrid from '../components/books/BookGrid'
-export default function Catalog() {
+export default function Catalog({ books }) {
   const [query, setQuery] = useState('')
   const [genre, setGenre] = useState('Todos')
   const [page, setPage] = useState(1)

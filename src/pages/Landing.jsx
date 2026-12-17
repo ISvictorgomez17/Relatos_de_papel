@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, Feather, Heart } from 'lucide-react'
-import { books } from '../data/books'
+// import { books } from '../data/books' // Movida a App.jsx porque se necesita en varios componentes
 import BookGrid from '../components/books/BookGrid'
-export default function Landing() {
+export default function Landing({ books }) {
 
   const randomBooks = books.filter(
     book => book.available === true && book.stock > 0

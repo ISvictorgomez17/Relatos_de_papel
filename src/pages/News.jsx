@@ -1,7 +1,7 @@
-import { books } from '../data/books'
+//import { books } from '../data/books' // Movida a App.jsx porque se necesita en varios componentes
 import BookGrid from '../components/books/BookGrid'
 
-export default function News() {
+export default function News({ books }) {
   const latestBooks = books
     .filter(book => book.available === true && book.stock > 0)
     .sort((first, second) => second.id - first.id)
