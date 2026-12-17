@@ -35,7 +35,7 @@ export default function Login() {
     setRegisterMessage('')
   }
 
-  const submitLogin = event => {
+  const submitLogin = async event => {
     event.preventDefault()
     const errors = {
       email: validateEmail(loginValues.email),
@@ -44,11 +44,15 @@ export default function Login() {
     setLoginErrors(errors)
     if (Object.values(errors).some(Boolean)) return
 
-    login(loginValues.email, loginValues.password)
+    const authenticated = await login(loginValues.email, loginValues.password)
+    if (!authenticated) {
+      setLoginErrors(current => ({ ...current, password: 'El correo o la contraseña no coinciden con una cuenta registrada.' }))
+      return
+    }
     navigate(location.state?.from || '/perfil', { replace: true })
   }
 
-  const submitRegistration = event => {
+  const submitRegistration = async event => {
     event.preventDefault()
     const fullName = registerValues.name.trim()
     const nameParts = fullName.split(/\s+/)
@@ -65,7 +69,7 @@ export default function Login() {
     setRegisterErrors(errors)
     if (Object.values(errors).some(Boolean)) return
 
-    const wasRegistered = register(fullName, registerValues.email, registerValues.password)
+    const wasRegistered = await register(fullName, registerValues.email, registerValues.password)
     if (!wasRegistered) {
       setRegisterErrors(current => ({ ...current, email: 'Este correo ya está registrado en esta sesión.' }))
       return
@@ -97,7 +101,7 @@ export default function Login() {
             {recoveryMessage && <p className="form-message" role="status">{recoveryMessage}</p>}
             <button className="button" type="submit">Iniciar sesión</button>
           </form>
-          <small className="helper-text">Acceso demostrativo: se acepta cualquier correo válido y contraseña no vacía. No se verifica una cuenta en un servidor.</small>
+          <small className="helper-text">Demostración local: debes registrarte primero. Las cuentas se guardan en este navegador y no se validan en un servidor.</small>
           {!showRegistration && <button type="button" className="auth-switch-link" onClick={() => setShowRegistration(true)}>¿No tienes cuenta? <span>Regístrate</span></button>}
         </section>
 
@@ -129,7 +133,7 @@ export default function Login() {
             {registerMessage && <p className="form-message form-message-success" role="status">{registerMessage} <button className="text-button" type="button" onClick={() => navigate('/perfil')}>Ir a mi cuenta</button></p>}
             <button className="button" type="submit">Crear cuenta</button>
           </form>
-          <small className="helper-text">Demostración local: los datos de acceso no se validan ni se guardan como credenciales.</small>
+          <small className="helper-text">Demostración local: la cuenta y una huella de la contraseña quedan en este navegador. No uses una contraseña real; esto no es autenticación segura.</small>
           <button type="button" className="auth-switch-link" onClick={() => setShowRegistration(false)}>¿Ya tienes cuenta? <span>Inicia sesión</span></button>
         </section>}
       </div>

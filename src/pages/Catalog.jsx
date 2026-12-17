@@ -10,7 +10,7 @@ export default function Catalog({ books }) {
   const filtered = useMemo(() => 
     books.filter(book => 
       book.available === true && book.stock > 0 &&
-      (book.title.toLowerCase().includes(query.toLowerCase()) || book.author.toLowerCase().includes(query.toLowerCase())) &&
+      book.title.toLowerCase().includes(query.toLowerCase()) &&
       (genre === 'Todos' || book.genre === genre)), [query, genre]
     )
   const pageCount = Math.ceil(filtered.length / pageSize)

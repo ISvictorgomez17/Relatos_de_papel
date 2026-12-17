@@ -1,5 +1,5 @@
 import QuantityControl from '../common/QuantityControl'
-export default function CartItem({ item, onRemove, onQuantity }) {
+export default function CartItem({ item, maxQuantity, onRemove, onQuantity }) {
   return <article className="cart-item">
     <div className="mini-cover"> 
       <span>RP</span> 
@@ -12,7 +12,7 @@ export default function CartItem({ item, onRemove, onQuantity }) {
       <div className="quantity-control">
         <button onClick={() => onQuantity(item.key, item.quantity - 1)} aria-label="Disminuir">−</button>
         <span>{item.quantity}</span>
-        <button onClick={() => onQuantity(item.key, item.quantity + 1)} aria-label="Aumentar">+</button>
+        <button onClick={() => onQuantity(item.key, item.quantity + 1)} aria-label="Aumentar" disabled={item.quantity >= maxQuantity}>+</button>
       </div>
     </div>
     <button className="remove-button" onClick={() => onRemove(item.key)}>Eliminar</button>

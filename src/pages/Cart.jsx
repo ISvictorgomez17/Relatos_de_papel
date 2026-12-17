@@ -3,7 +3,7 @@ import CartItem from '../components/cart/CartItem'
 import CartSummary from '../components/cart/CartSummary'
 import { useCart } from '../context/CartContext'
 export default function Cart() {
-  const { items, removeItem, changeQuantity, total } = useCart()
+  const { items, removeItem, changeQuantity, maxQuantity, total } = useCart()
   return <section className="section-block">
     <div className="page-intro">
       <span className="eyebrow">TU SELECCIÓN</span>
@@ -13,7 +13,7 @@ export default function Cart() {
     {items.length ? 
       <div className="cart-layout">
         <div className="cart-list">
-          {items.map(item=><CartItem key={item.key} item={item} onRemove={removeItem} onQuantity={changeQuantity}/>)}
+          {items.map(item=><CartItem key={item.key} item={item} maxQuantity={maxQuantity(item.key)} onRemove={removeItem} onQuantity={changeQuantity}/>)}
         </div>
         <CartSummary total={total}>
           <Link to="/checkout" className="button button-full">Continuar con la compra</Link>

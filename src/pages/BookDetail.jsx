@@ -10,11 +10,18 @@ export default function BookDetail( { books } ) {
   const [format, setFormat] = useState('Físico')
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
-  const { addItem } = useCart()
+  const { addItem, items } = useCart()
   const navigate = useNavigate()
   if (!book) return <div className="empty-state">Libro no encontrado. <Link to="/catalogo">Volver al catálogo</Link></div>
+  const available = book.available === true && book.stock > 0
+  const quantityInCart = items
+    .filter(item => item.bookId === book.id)
+    .reduce((sum, item) => sum + item.quantity, 0)
+  const remainingStock = Math.max(0, book.stock - quantityInCart)
   const price = format === 'Físico' ? book.physicalPrice : book.digitalPrice
-  const handleAdd = () => { for (let i = 0; i < quantity; i++) addItem(book, format); setAdded(true) }
+  const handleAdd = () => {
+    if (addItem(book, format, quantity)) setAdded(true)
+  }
   return (
     <section className="section-block">
       <Link to="/catalogo" className="back-link">
@@ -30,7 +37,7 @@ export default function BookDetail( { books } ) {
           <p className="book-author">{book.author}</p>
 
           <span className="availability">
-            <Check size={15} /> Disponible
+            {available ? <><Check size={15} /> Disponible · {remainingStock} unidades disponibles</> : 'Agotado'}
           </span>
 
           <div className="detail-price">
@@ -60,10 +67,10 @@ export default function BookDetail( { books } ) {
             <span>Cantidad</span>
             <button onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
             <span className="quantity-value">{quantity}</span>
-            <button onClick={() => setQuantity(q => Math.min(book.stock, q + 1))}>+</button>
+            <button disabled={!available || remainingStock <= 1 || quantity >= remainingStock} onClick={() => setQuantity(q => Math.min(remainingStock, q + 1))}>+</button>
           </div>
 
-          <button className="button" onClick={handleAdd}>
+          <button className="button" onClick={handleAdd} disabled={!available || remainingStock <= 0}>
             Agregar al carrito
           </button>
 
