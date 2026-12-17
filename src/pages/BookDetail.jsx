@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Check } from 'lucide-react'
-import { books } from '../data/books'
+// import { books } from '../data/books' // Movida a App.jsx porque se necesita en varios componentes
 import BookCover from '../components/common/BookCover'
 import { useCart } from '../context/CartContext'
-export default function BookDetail() {
+import QuantityControl from '../components/common/QuantityControl'
+export default function BookDetail({books}) {
   const { id } = useParams()
   const book = books.find(item => item.id === Number(id))
   const [format, setFormat] = useState('Físico')
-  const [quantity, setQuantity] = useState(1)
+  //const [quantity, setQuantity] = useState(1) // Movido a QuantityControl.jsx
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
   const navigate = useNavigate()
@@ -56,12 +57,14 @@ export default function BookDetail() {
             Libro digital — ${book.digitalPrice.toLocaleString('es-CO')}
           </label>
 
-          <div className="quantity-control">
+          {/* <div className="quantity-control">
             <span>Cantidad</span>
             <button onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
             <span className="quantity-value">{quantity}</span>
             <button onClick={() => setQuantity(q => Math.min(book.stock, q + 1))}>+</button>
-          </div>
+          </div> */}
+
+          <QuantityControl maxnumber={book.stock} />
 
           <button className="button" onClick={handleAdd}>
             Agregar al carrito
