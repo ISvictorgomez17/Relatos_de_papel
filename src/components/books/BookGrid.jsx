@@ -8,6 +8,12 @@ export default function BookGrid({ books, showNewBadge = false, showDetail = fal
   }
   else
   {
-    return <div className="book-grid">{availableBooks.map(book => <BookCard key={book.id} book={book} isNew={showNewBadge} showDetail={showDetail}/>)}</div>
+    return <div className="book-grid">
+      {availableBooks.map(book => <BookCard 
+        key={book.id} 
+        book={book} 
+        isNew={showNewBadge} 
+        showDetail={showDetail}/>)}
+    </div>
   }
 }
